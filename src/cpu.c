@@ -157,8 +157,8 @@ void setNonpositiveFlags(Cpu* cpu, u8 value) {
 
 // Sets the arithmetic flags: negative, zero, carry, and overflow (NZCV).
 void setArithmeticFlags(Cpu* cpu) {
-    cpu->n = !!(cpu->a & 0x80u);
-    cpu->z = !cpu->a;
+    cpu->n = !!(cpu->ac & 0x80u);
+    cpu->z = !cpu->ac;
 }
 
 void setOverflowFlag(Cpu* cpu, u8 a, u8 b, u8 c) {
@@ -179,29 +179,29 @@ int executeInstruction(Cpu* cpu) {
     switch (opcode) {
         // ADC
         case ADC_IMM:
-            cpu->a += (i8)fetchByte(cpu) + cpu->c;
+            cpu->ac += (i8)fetchByte(cpu) + cpu->c;
             setArithmeticFlags(cpu);
             return 2;
         case ADC_ZPG:
-            cpu->a += fetchZeropage(cpu);
+            cpu->ac += fetchZeropage(cpu);
             return 3;
         case ADC_ZPGX:
-            cpu->a += fetchZeropageX(cpu);
+            cpu->ac += fetchZeropageX(cpu);
             return 4;
         case ADC_ABS:
-            cpu->a += fetchAbsolute(cpu);
+            cpu->ac += fetchAbsolute(cpu);
             return 4;
         case ADC_ABSX:
-            cpu->a += fetchAbsoluteX(cpu);
+            cpu->ac += fetchAbsoluteX(cpu);
             return isPageBoundaryCrossedByAbsoluteX(cpu) ? 5 : 4;
         case ADC_ABSY:
-            cpu->a += fetchAbsoluteY(cpu);
+            cpu->ac += fetchAbsoluteY(cpu);
             return isPageBoundaryCrossedByAbsoluteY(cpu) ? 5 : 4;
         case ADC_INDX:
-            cpu->a += fetchIndirectX(cpu);
+            cpu->ac += fetchIndirectX(cpu);
             return 6;
         case ADC_INDY:
-            cpu->a += fetchIndirectY(cpu);
+            cpu->ac += fetchIndirectY(cpu);
             return isPageBoundaryCrossedByIndirectY(cpu) ? 6 : 5;
 
         // CLC
@@ -240,36 +240,36 @@ int executeInstruction(Cpu* cpu) {
 
         // LDA
         case LDA_IMM:
-            cpu->a = fetchByte(cpu);
-            setNonpositiveFlags(cpu, cpu->a);
+            cpu->ac = fetchByte(cpu);
+            setNonpositiveFlags(cpu, cpu->ac);
             return 2;
         case LDA_ZPG:
-            cpu->a = fetchZeropage(cpu);
-            setNonpositiveFlags(cpu, cpu->a);
+            cpu->ac = fetchZeropage(cpu);
+            setNonpositiveFlags(cpu, cpu->ac);
             return 3;
         case LDA_ZPGX:
-            cpu->a = fetchZeropageX(cpu);
-            setNonpositiveFlags(cpu, cpu->a);
+            cpu->ac = fetchZeropageX(cpu);
+            setNonpositiveFlags(cpu, cpu->ac);
             return 4;
         case LDA_ABS:
-            cpu->a = fetchAbsolute(cpu);
-            setNonpositiveFlags(cpu, cpu->a);
+            cpu->ac = fetchAbsolute(cpu);
+            setNonpositiveFlags(cpu, cpu->ac);
             return 4;
         case LDA_ABSX:
-            cpu->a = fetchAbsoluteX(cpu);
-            setNonpositiveFlags(cpu, cpu->a);
+            cpu->ac = fetchAbsoluteX(cpu);
+            setNonpositiveFlags(cpu, cpu->ac);
             return isPageBoundaryCrossedByAbsoluteX(cpu) ? 5 : 4;
         case LDA_ABSY:
-            cpu->a = fetchAbsoluteY(cpu);
-            setNonpositiveFlags(cpu, cpu->a);
+            cpu->ac = fetchAbsoluteY(cpu);
+            setNonpositiveFlags(cpu, cpu->ac);
             return isPageBoundaryCrossedByAbsoluteY(cpu) ? 5 : 4;
         case LDA_INDX:
-            cpu->a = fetchIndirectX(cpu);
-            setNonpositiveFlags(cpu, cpu->a);
+            cpu->ac = fetchIndirectX(cpu);
+            setNonpositiveFlags(cpu, cpu->ac);
             return 6;
         case LDA_INDY:
-            cpu->a = fetchIndirectY(cpu);
-            setNonpositiveFlags(cpu, cpu->a);
+            cpu->ac = fetchIndirectY(cpu);
+            setNonpositiveFlags(cpu, cpu->ac);
             return isPageBoundaryCrossedByIndirectY(cpu) ? 6 : 5;
 
         // LDX
@@ -318,7 +318,7 @@ int executeInstruction(Cpu* cpu) {
 
         // PHA
         case PHA_IMPL:
-            pushByte(cpu, cpu->a);
+            pushByte(cpu, cpu->ac);
             return 3;
 
         // RTS
@@ -343,25 +343,25 @@ int executeInstruction(Cpu* cpu) {
 
         // STA
         case STA_ZPG:
-            setZeropage(cpu, cpu->a);
+            setZeropage(cpu, cpu->ac);
             return 3;
         case STA_ZPGX:
-            setZeropageX(cpu, cpu->a);
+            setZeropageX(cpu, cpu->ac);
             return 4;
         case STA_ABS:
-            setAbsolute(cpu, cpu->a);
+            setAbsolute(cpu, cpu->ac);
             return 4;
         case STA_ABSX:
-            setAbsoluteX(cpu, cpu->a);
+            setAbsoluteX(cpu, cpu->ac);
             return 5;
         case STA_ABSY:
-            setAbsoluteY(cpu, cpu->a);
+            setAbsoluteY(cpu, cpu->ac);
             return 5;
         case STA_INDX:
-            setIndirectX(cpu, cpu->a);
+            setIndirectX(cpu, cpu->ac);
             return 6;
         case STA_INDY:
-            setIndirectY(cpu, cpu->a);
+            setIndirectY(cpu, cpu->ac);
             return 6;
 
         // STX
@@ -388,13 +388,13 @@ int executeInstruction(Cpu* cpu) {
 
         // TAX
         case TAX_IMPL:
-            cpu->x = cpu->a;
+            cpu->x = cpu->ac;
             setNonpositiveFlags(cpu, cpu->x);
             return 2;
 
         // TAY
         case TAY_IMPL:
-            cpu->y = cpu->a;
+            cpu->y = cpu->ac;
             setNonpositiveFlags(cpu, cpu->y);
             return 2;
 
@@ -406,8 +406,8 @@ int executeInstruction(Cpu* cpu) {
 
         // TXA
         case TXA_IMPL:
-            cpu->a = cpu->x;
-            setNonpositiveFlags(cpu, cpu->a);
+            cpu->ac = cpu->x;
+            setNonpositiveFlags(cpu, cpu->ac);
             return 2;
 
         // TXS
@@ -417,23 +417,23 @@ int executeInstruction(Cpu* cpu) {
 
         // TYA
         case TYA_IMPL:
-            cpu->a = cpu->y;
-            setNonpositiveFlags(cpu, cpu->a);
+            cpu->ac = cpu->y;
+            setNonpositiveFlags(cpu, cpu->ac);
             return 2;
 
         default:
             printf("Unexpected opcode: 0x%02x\n", opcode);
             exit(0);
     }
-    /*setNegativeFlag(cpu, cpu->a); setZeroFlag(cpu, cpu->a);*/
+    /*setNegativeFlag(cpu, cpu->ac); setZeroFlag(cpu, cpu->ac);*/
 }
 
 void resetCpu(Cpu* cpu) {
     cpu->pc = 0xFFFC;
-    cpu->a  = 0;
+    cpu->ac  = 0;
     cpu->x  = 0;
     cpu->y  = 0;
-    cpu->sr = 0x04;
+    cpu->sr = 0x00;
     cpu->sp = 0x00;
 
     for (int i = 0; i < MEMORY_SIZE; i++) {
