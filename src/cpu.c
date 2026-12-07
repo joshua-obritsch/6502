@@ -173,6 +173,16 @@ void setComparableFlags(Cpu* cpu, i8 a, u8 b) {
 }
 */
 
+int executeProgram(Cpu* cpu) {
+    int cycles = 0;
+
+    while (cpu->memory[cpu->pc] != 0) {
+        cycles += executeInstruction(cpu);
+    }
+
+    return cycles;
+}
+
 int executeInstruction(Cpu* cpu) {
     u8 opcode = fetchByte(cpu);
 
@@ -439,5 +449,10 @@ void resetCpu(Cpu* cpu) {
     for (int i = 0; i < MEMORY_SIZE; i++) {
         cpu->memory[i] = 0;
     }
+
+    cpu->memory[0xFFFC] = 0x00;
+    cpu->memory[0xFFFD] = 0x80;
+
+    cpu->pc = fetchWord(cpu);
 }
 

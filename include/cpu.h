@@ -103,6 +103,7 @@ void setComparableFlags(Cpu* cpu, i8 a, u8 b) {
 }
 */
 
+int executeProgram(Cpu* cpu);
 int executeInstruction(Cpu* cpu);
 
 void resetCpu(Cpu* cpu);

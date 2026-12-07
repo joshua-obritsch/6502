@@ -4,7 +4,9 @@
 #pragma GCC diagnostic ignored "-Wimplicit-function-declaration"
 
 #include <assert.h>
+#include <ctype.h>
 #include <math.h>
+#include <stdint.h>
 #include <stdio.h>
 #include <string.h>
 
@@ -127,5 +129,16 @@
     } else if (a != b) { \
         FAIL_EQ(a, b); \
     }
+
+void parse_program(char* p, uint8_t* mem);
+
+#define PROGRAM(text) \
+    { \
+        u8 program[255]; \
+        parse_program(text, program); \
+        memcpy(&cpu.memory[0x8000], program, sizeof program); \
+    }
+
+#define EXECUTE() cycles = executeProgram(&cpu);
 
 #endif // TEST_H
