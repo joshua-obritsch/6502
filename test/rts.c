@@ -16,10 +16,10 @@ TEST_SUITE(RTS, {
         // Then:
         EXPECT_EQ(cycles, 6     );
         EXPECT_EQ(cpu.pc, 0xD6AC);
-        EXPECT_EQ(cpu.ac, 0x00  );
+        EXPECT_EQ(cpu.a , 0x00  );
         EXPECT_EQ(cpu.x , 0x00  );
         EXPECT_EQ(cpu.y , 0x00  );
-        EXPECT_EQ(cpu.sr, 0x00  );
-        EXPECT_EQ(cpu.sp, 0xFF  );
+        EXPECT_EQ(cpu.p , 0x00  );
+        EXPECT_EQ(cpu.s , 0xFF  );
     })
 })

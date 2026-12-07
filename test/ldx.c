@@ -14,11 +14,11 @@ TEST_SUITE(LDX, {
         // Then:
         EXPECT_EQ(cycles, 2     );
         EXPECT_EQ(cpu.pc, 0xFFFE);
-        EXPECT_EQ(cpu.ac, 0x00  );
+        EXPECT_EQ(cpu.a , 0x00  );
         EXPECT_EQ(cpu.x , 0x06  );
         EXPECT_EQ(cpu.y , 0x00  );
-        EXPECT_EQ(cpu.sr, 0x00  );
-        EXPECT_EQ(cpu.sp, 0x00  );
+        EXPECT_EQ(cpu.p , 0x00  );
+        EXPECT_EQ(cpu.s , 0x00  );
     })
 
     TEST("LDX zeropage", {
@@ -33,11 +33,11 @@ TEST_SUITE(LDX, {
         // Then:
         EXPECT_EQ(cycles, 3     );
         EXPECT_EQ(cpu.pc, 0xFFFE);
-        EXPECT_EQ(cpu.ac, 0x00  );
+        EXPECT_EQ(cpu.a , 0x00  );
         EXPECT_EQ(cpu.x , 0x8A  );
         EXPECT_EQ(cpu.y , 0x00  );
-        EXPECT_EQ(cpu.sr, 0x80  );
-        EXPECT_EQ(cpu.sp, 0x00  );
+        EXPECT_EQ(cpu.p , 0x80  );
+        EXPECT_EQ(cpu.s , 0x00  );
     })
 
     TEST("LDX zeropage,Y", {
@@ -53,11 +53,11 @@ TEST_SUITE(LDX, {
         // Then:
         EXPECT_EQ(cycles, 4     );
         EXPECT_EQ(cpu.pc, 0xFFFE);
-        EXPECT_EQ(cpu.ac, 0x00  );
+        EXPECT_EQ(cpu.a , 0x00  );
         EXPECT_EQ(cpu.x , 0xD7  );
         EXPECT_EQ(cpu.y , 0x08  );
-        EXPECT_EQ(cpu.sr, 0x80  );
-        EXPECT_EQ(cpu.sp, 0x00  );
+        EXPECT_EQ(cpu.p , 0x80  );
+        EXPECT_EQ(cpu.s , 0x00  );
     })
 
     TEST("LDX zeropage,Y with wrapping", {
@@ -73,11 +73,11 @@ TEST_SUITE(LDX, {
         // Then:
         EXPECT_EQ(cycles, 4     );
         EXPECT_EQ(cpu.pc, 0xFFFE);
-        EXPECT_EQ(cpu.ac, 0x00  );
+        EXPECT_EQ(cpu.a , 0x00  );
         EXPECT_EQ(cpu.x , 0x3B  );
         EXPECT_EQ(cpu.y , 0xE5  );
-        EXPECT_EQ(cpu.sr, 0x00  );
-        EXPECT_EQ(cpu.sp, 0x00  );
+        EXPECT_EQ(cpu.p , 0x00  );
+        EXPECT_EQ(cpu.s , 0x00  );
     })
 
     TEST("LDX absolute", {
@@ -93,11 +93,11 @@ TEST_SUITE(LDX, {
         // Then:
         EXPECT_EQ(cycles, 4     );
         EXPECT_EQ(cpu.pc, 0xFFFF);
-        EXPECT_EQ(cpu.ac, 0x00  );
+        EXPECT_EQ(cpu.a , 0x00  );
         EXPECT_EQ(cpu.x , 0x87  );
         EXPECT_EQ(cpu.y , 0x00  );
-        EXPECT_EQ(cpu.sr, 0x80  );
-        EXPECT_EQ(cpu.sp, 0x00  );
+        EXPECT_EQ(cpu.p , 0x80  );
+        EXPECT_EQ(cpu.s , 0x00  );
     })
 
     TEST("LDX absolute,Y", {
@@ -114,11 +114,11 @@ TEST_SUITE(LDX, {
         // Then:
         EXPECT_EQ(cycles, 4     );
         EXPECT_EQ(cpu.pc, 0xFFFF);
-        EXPECT_EQ(cpu.ac, 0x00  );
+        EXPECT_EQ(cpu.a , 0x00  );
         EXPECT_EQ(cpu.x , 0xF2  );
         EXPECT_EQ(cpu.y , 0x35  );
-        EXPECT_EQ(cpu.sr, 0x80  );
-        EXPECT_EQ(cpu.sp, 0x00  );
+        EXPECT_EQ(cpu.p , 0x80  );
+        EXPECT_EQ(cpu.s , 0x00  );
     })
 
     TEST("LDX absolute,Y with crossed page boundary", {
@@ -135,10 +135,10 @@ TEST_SUITE(LDX, {
         // Then:
         EXPECT_EQ(cycles, 5     );
         EXPECT_EQ(cpu.pc, 0xFFFF);
-        EXPECT_EQ(cpu.ac, 0x00  );
+        EXPECT_EQ(cpu.a , 0x00  );
         EXPECT_EQ(cpu.x , 0x0F  );
         EXPECT_EQ(cpu.y , 0xEF  );
-        EXPECT_EQ(cpu.sr, 0x00  );
-        EXPECT_EQ(cpu.sp, 0x00  );
+        EXPECT_EQ(cpu.p , 0x00  );
+        EXPECT_EQ(cpu.s , 0x00  );
     })
 })

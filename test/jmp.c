@@ -15,11 +15,11 @@ TEST_SUITE(JMP, {
         // Then:
         EXPECT_EQ(cycles, 3     );
         EXPECT_EQ(cpu.pc, 0x5729);
-        EXPECT_EQ(cpu.ac, 0x00  );
+        EXPECT_EQ(cpu.a , 0x00  );
         EXPECT_EQ(cpu.x , 0x00  );
         EXPECT_EQ(cpu.y , 0x00  );
-        EXPECT_EQ(cpu.sr, 0x00  );
-        EXPECT_EQ(cpu.sp, 0x00  );
+        EXPECT_EQ(cpu.p , 0x00  );
+        EXPECT_EQ(cpu.s , 0x00  );
     })
 
     TEST("JMP indirect", {
@@ -36,10 +36,10 @@ TEST_SUITE(JMP, {
         // Then:
         EXPECT_EQ(cycles, 5     );
         EXPECT_EQ(cpu.pc, 0x1B8B);
-        EXPECT_EQ(cpu.ac, 0x00  );
+        EXPECT_EQ(cpu.a , 0x00  );
         EXPECT_EQ(cpu.x , 0x00  );
         EXPECT_EQ(cpu.y , 0x00  );
-        EXPECT_EQ(cpu.sr, 0x00  );
-        EXPECT_EQ(cpu.sp, 0x00  );
+        EXPECT_EQ(cpu.p , 0x00  );
+        EXPECT_EQ(cpu.s , 0x00  );
     })
 })

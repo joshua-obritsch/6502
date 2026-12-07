@@ -13,10 +13,10 @@ TEST_SUITE(SEC, {
         // Then:
         EXPECT_EQ(cycles, 2     );
         EXPECT_EQ(cpu.pc, 0xFFFD);
-        EXPECT_EQ(cpu.ac, 0x00  );
+        EXPECT_EQ(cpu.a , 0x00  );
         EXPECT_EQ(cpu.x , 0x00  );
         EXPECT_EQ(cpu.y , 0x00  );
-        EXPECT_EQ(cpu.sr, 0x01  );
-        EXPECT_EQ(cpu.sp, 0x00  );
+        EXPECT_EQ(cpu.p , 0x01  );
+        EXPECT_EQ(cpu.s , 0x00  );
     })
 })

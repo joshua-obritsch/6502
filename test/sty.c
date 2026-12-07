@@ -15,11 +15,11 @@ TEST_SUITE(STY, {
         // Then:
         EXPECT_EQ(cycles            , 3     );
         EXPECT_EQ(cpu.pc            , 0xFFFE);
-        EXPECT_EQ(cpu.ac            , 0x00  );
+        EXPECT_EQ(cpu.a             , 0x00  );
         EXPECT_EQ(cpu.x             , 0x00  );
         EXPECT_EQ(cpu.y             , 0x78  );
-        EXPECT_EQ(cpu.sr            , 0x00  );
-        EXPECT_EQ(cpu.sp            , 0x00  );
+        EXPECT_EQ(cpu.p             , 0x00  );
+        EXPECT_EQ(cpu.s             , 0x00  );
         EXPECT_EQ(cpu.memory[0x0044], 0x78  );
     })
 
@@ -36,11 +36,11 @@ TEST_SUITE(STY, {
         // Then:
         EXPECT_EQ(cycles            , 4     );
         EXPECT_EQ(cpu.pc            , 0xFFFE);
-        EXPECT_EQ(cpu.ac            , 0x00  );
+        EXPECT_EQ(cpu.a             , 0x00  );
         EXPECT_EQ(cpu.x             , 0x1F  );
         EXPECT_EQ(cpu.y             , 0xBE  );
-        EXPECT_EQ(cpu.sr            , 0x00  );
-        EXPECT_EQ(cpu.sp            , 0x00  );
+        EXPECT_EQ(cpu.p             , 0x00  );
+        EXPECT_EQ(cpu.s             , 0x00  );
         EXPECT_EQ(cpu.memory[0x009A], 0xBE  );
     })
 
@@ -57,11 +57,11 @@ TEST_SUITE(STY, {
         // Then:
         EXPECT_EQ(cycles            , 4     );
         EXPECT_EQ(cpu.pc            , 0xFFFE);
-        EXPECT_EQ(cpu.ac            , 0x00  );
+        EXPECT_EQ(cpu.a             , 0x00  );
         EXPECT_EQ(cpu.x             , 0x8E  );
         EXPECT_EQ(cpu.y             , 0x36  );
-        EXPECT_EQ(cpu.sr            , 0x00  );
-        EXPECT_EQ(cpu.sp            , 0x00  );
+        EXPECT_EQ(cpu.p             , 0x00  );
+        EXPECT_EQ(cpu.s             , 0x00  );
         EXPECT_EQ(cpu.memory[0x001F], 0x36  );
     })
 
@@ -78,11 +78,11 @@ TEST_SUITE(STY, {
         // Then:
         EXPECT_EQ(cycles            , 4     );
         EXPECT_EQ(cpu.pc            , 0xFFFF);
-        EXPECT_EQ(cpu.ac            , 0x00  );
+        EXPECT_EQ(cpu.a             , 0x00  );
         EXPECT_EQ(cpu.x             , 0x00  );
         EXPECT_EQ(cpu.y             , 0xC0  );
-        EXPECT_EQ(cpu.sr            , 0x00  );
-        EXPECT_EQ(cpu.sp            , 0x00  );
+        EXPECT_EQ(cpu.p             , 0x00  );
+        EXPECT_EQ(cpu.s             , 0x00  );
         EXPECT_EQ(cpu.memory[0xBDAB], 0xC0  );
     })
 })

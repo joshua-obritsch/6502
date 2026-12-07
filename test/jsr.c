@@ -15,10 +15,10 @@ TEST_SUITE(JSR, {
         // Then:
         EXPECT_EQ(cycles            , 6     );
         EXPECT_EQ(cpu.pc            , 0x262C);
-        EXPECT_EQ(cpu.ac            , 0x00  );
+        EXPECT_EQ(cpu.a             , 0x00  );
         EXPECT_EQ(cpu.x             , 0x00  );
         EXPECT_EQ(cpu.y             , 0x00  );
-        EXPECT_EQ(cpu.sr            , 0x00  );
+        EXPECT_EQ(cpu.p             , 0x00  );
         // EXPECT_EQ(cpu.sp            , 0xFD  );
         // EXPECT_EQ(cpu.memory[0x01FF], 0xFE  );
         // EXPECT_EQ(cpu.memory[0x01FE], 0xFF  );
