@@ -155,7 +155,7 @@
 //      JMP    NZCIDV    Syntax         Addressing     Opcode   Bytes   Cycles
 //             ------    ------------   ------------   ------   -----   ------
 #define JMP_ABS  0x4C // JMP oper       absolute       4C       3       3
-#define JMP_IND  0x6C // JMP (oper)     indirect       6C       3       5
+#define JMP_IND  0x6C // JMP (oper)     indirect       6C       3       5***
 
 //      JSR    NZCIDV    Syntax         Addressing     Opcode   Bytes   Cycles
 //             ------    ------------   ------------   ------   -----   ------
@@ -302,7 +302,7 @@
 
 //      TAY    NZCIDV    Syntax         Addressing     Opcode   Bytes   Cycles
 //             ++----    ------------   ------------   ------   -----   ------
-#define TAY_IMPL 0xAB // TAY            implied        AB       1       2
+#define TAY_IMPL 0xA8 // TAY            implied        A8       1       2
 
 //      TSX    NZCIDV    Syntax         Addressing     Opcode   Bytes   Cycles
 //             ++----    ------------   ------------   ------   -----   ------
