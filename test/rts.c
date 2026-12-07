@@ -5,7 +5,7 @@
 TEST_SUITE(RTS, {
     TEST("RTS absolute", {
         // Given:
-        cpu.sp             = 0xFD;
+        cpu.s              = 0xFD;
         cpu.memory[0x01FF] = 0xAB;
         cpu.memory[0x01FE] = 0xD6;
         cpu.memory[0xFFFC] = RTS_IMPL;

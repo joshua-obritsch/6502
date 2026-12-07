@@ -5,7 +5,7 @@
 TEST_SUITE(TAX, {
     TEST("TAX implied", {
         // Given:
-        cpu.ac             = 0x45;
+        cpu.a              = 0x45;
         cpu.memory[0xFFFC] = TAX_IMPL;
 
         // When:

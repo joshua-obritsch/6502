@@ -5,7 +5,7 @@
 TEST_SUITE(TSX, {
     TEST("TSX implied", {
         // Given:
-        cpu.sp             = 0xFE;
+        cpu.s              = 0xFE;
         cpu.memory[0x01FF] = 0xBE;
         cpu.memory[0xFFFC] = TSX_IMPL;
 

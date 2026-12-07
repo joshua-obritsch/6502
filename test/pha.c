@@ -5,7 +5,7 @@
 TEST_SUITE(PHA, {
     TEST("PHA implied", {
         // Given:
-        cpu.ac             = 0xA7;
+        cpu.a              = 0xA7;
         cpu.memory[0xFFFC] = PHA_IMPL;
 
         // When:

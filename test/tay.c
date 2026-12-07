@@ -5,7 +5,7 @@
 TEST_SUITE(TAY, {
     TEST("TAY implied", {
         // Given:
-        cpu.ac             = 0x19;
+        cpu.a              = 0x19;
         cpu.memory[0xFFFC] = TAY_IMPL;
 
         // When:
